@@ -35,3 +35,6 @@ storybook-static
 
 # translations copied from src/assets/locales by rollup-plugin-copy (vite.config.ts)
 /public/locales/
+
+# local settings, may hold a JWT (copy .env.example)
+.env

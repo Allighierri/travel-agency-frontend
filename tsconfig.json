@@ -23,7 +23,10 @@
 		"noImplicitOverride": true,
 		"noImplicitReturns": true,
 		"noPropertyAccessFromIndexSignature": true,
-		"noUncheckedIndexedAccess": true
+		"noUncheckedIndexedAccess": true,
+
+		/* Absolute imports: "@/lib/axios" is src/lib/axios.ts */
+		"paths": { "@/*": ["./src/*"] }
 	},
 	"include": ["src", "e2e"],
 	"references": [{ "path": "./tsconfig.node.json" }]

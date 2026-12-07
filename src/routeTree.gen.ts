@@ -9,38 +9,185 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthToursIndexRouteImport } from './routes/_auth/tours/index'
+import { Route as AuthHotelsIndexRouteImport } from './routes/_auth/hotels/index'
+import { Route as AuthCountriesIndexRouteImport } from './routes/_auth/countries/index'
+import { Route as AuthToursNewRouteImport } from './routes/_auth/tours/new'
+import { Route as AuthToursTourIdRouteImport } from './routes/_auth/tours/$tourId'
+import { Route as AuthHotelsNewRouteImport } from './routes/_auth/hotels/new'
+import { Route as AuthHotelsHotelIdRouteImport } from './routes/_auth/hotels/$hotelId'
+import { Route as AuthCountriesNewRouteImport } from './routes/_auth/countries/new'
+import { Route as AuthCountriesCountryIdRouteImport } from './routes/_auth/countries/$countryId'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthToursIndexRoute = AuthToursIndexRouteImport.update({
+  id: '/tours/',
+  path: '/tours/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthHotelsIndexRoute = AuthHotelsIndexRouteImport.update({
+  id: '/hotels/',
+  path: '/hotels/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthCountriesIndexRoute = AuthCountriesIndexRouteImport.update({
+  id: '/countries/',
+  path: '/countries/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthToursNewRoute = AuthToursNewRouteImport.update({
+  id: '/tours/new',
+  path: '/tours/new',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthToursTourIdRoute = AuthToursTourIdRouteImport.update({
+  id: '/tours/$tourId',
+  path: '/tours/$tourId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthHotelsNewRoute = AuthHotelsNewRouteImport.update({
+  id: '/hotels/new',
+  path: '/hotels/new',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthHotelsHotelIdRoute = AuthHotelsHotelIdRouteImport.update({
+  id: '/hotels/$hotelId',
+  path: '/hotels/$hotelId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthCountriesNewRoute = AuthCountriesNewRouteImport.update({
+  id: '/countries/new',
+  path: '/countries/new',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthCountriesCountryIdRoute = AuthCountriesCountryIdRouteImport.update({
+  id: '/countries/$countryId',
+  path: '/countries/$countryId',
+  getParentRoute: () => AuthRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/countries/$countryId': typeof AuthCountriesCountryIdRoute
+  '/countries/new': typeof AuthCountriesNewRoute
+  '/hotels/$hotelId': typeof AuthHotelsHotelIdRoute
+  '/hotels/new': typeof AuthHotelsNewRoute
+  '/tours/$tourId': typeof AuthToursTourIdRoute
+  '/tours/new': typeof AuthToursNewRoute
+  '/countries/': typeof AuthCountriesIndexRoute
+  '/hotels/': typeof AuthHotelsIndexRoute
+  '/tours/': typeof AuthToursIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/countries/$countryId': typeof AuthCountriesCountryIdRoute
+  '/countries/new': typeof AuthCountriesNewRoute
+  '/hotels/$hotelId': typeof AuthHotelsHotelIdRoute
+  '/hotels/new': typeof AuthHotelsNewRoute
+  '/tours/$tourId': typeof AuthToursTourIdRoute
+  '/tours/new': typeof AuthToursNewRoute
+  '/countries': typeof AuthCountriesIndexRoute
+  '/hotels': typeof AuthHotelsIndexRoute
+  '/tours': typeof AuthToursIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_auth/countries/$countryId': typeof AuthCountriesCountryIdRoute
+  '/_auth/countries/new': typeof AuthCountriesNewRoute
+  '/_auth/hotels/$hotelId': typeof AuthHotelsHotelIdRoute
+  '/_auth/hotels/new': typeof AuthHotelsNewRoute
+  '/_auth/tours/$tourId': typeof AuthToursTourIdRoute
+  '/_auth/tours/new': typeof AuthToursNewRoute
+  '/_auth/countries/': typeof AuthCountriesIndexRoute
+  '/_auth/hotels/': typeof AuthHotelsIndexRoute
+  '/_auth/tours/': typeof AuthToursIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/countries/$countryId'
+    | '/countries/new'
+    | '/hotels/$hotelId'
+    | '/hotels/new'
+    | '/tours/$tourId'
+    | '/tours/new'
+    | '/countries/'
+    | '/hotels/'
+    | '/tours/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/countries/$countryId'
+    | '/countries/new'
+    | '/hotels/$hotelId'
+    | '/hotels/new'
+    | '/tours/$tourId'
+    | '/tours/new'
+    | '/countries'
+    | '/hotels'
+    | '/tours'
+  id:
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/login'
+    | '/_auth/countries/$countryId'
+    | '/_auth/countries/new'
+    | '/_auth/hotels/$hotelId'
+    | '/_auth/hotels/new'
+    | '/_auth/tours/$tourId'
+    | '/_auth/tours/new'
+    | '/_auth/countries/'
+    | '/_auth/hotels/'
+    | '/_auth/tours/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +195,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/tours/': {
+      id: '/_auth/tours/'
+      path: '/tours'
+      fullPath: '/tours/'
+      preLoaderRoute: typeof AuthToursIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/hotels/': {
+      id: '/_auth/hotels/'
+      path: '/hotels'
+      fullPath: '/hotels/'
+      preLoaderRoute: typeof AuthHotelsIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/countries/': {
+      id: '/_auth/countries/'
+      path: '/countries'
+      fullPath: '/countries/'
+      preLoaderRoute: typeof AuthCountriesIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/tours/new': {
+      id: '/_auth/tours/new'
+      path: '/tours/new'
+      fullPath: '/tours/new'
+      preLoaderRoute: typeof AuthToursNewRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/tours/$tourId': {
+      id: '/_auth/tours/$tourId'
+      path: '/tours/$tourId'
+      fullPath: '/tours/$tourId'
+      preLoaderRoute: typeof AuthToursTourIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/hotels/new': {
+      id: '/_auth/hotels/new'
+      path: '/hotels/new'
+      fullPath: '/hotels/new'
+      preLoaderRoute: typeof AuthHotelsNewRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/hotels/$hotelId': {
+      id: '/_auth/hotels/$hotelId'
+      path: '/hotels/$hotelId'
+      fullPath: '/hotels/$hotelId'
+      preLoaderRoute: typeof AuthHotelsHotelIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/countries/new': {
+      id: '/_auth/countries/new'
+      path: '/countries/new'
+      fullPath: '/countries/new'
+      preLoaderRoute: typeof AuthCountriesNewRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/countries/$countryId': {
+      id: '/_auth/countries/$countryId'
+      path: '/countries/$countryId'
+      fullPath: '/countries/$countryId'
+      preLoaderRoute: typeof AuthCountriesCountryIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
+interface AuthRouteChildren {
+  AuthCountriesCountryIdRoute: typeof AuthCountriesCountryIdRoute
+  AuthCountriesNewRoute: typeof AuthCountriesNewRoute
+  AuthHotelsHotelIdRoute: typeof AuthHotelsHotelIdRoute
+  AuthHotelsNewRoute: typeof AuthHotelsNewRoute
+  AuthToursTourIdRoute: typeof AuthToursTourIdRoute
+  AuthToursNewRoute: typeof AuthToursNewRoute
+  AuthCountriesIndexRoute: typeof AuthCountriesIndexRoute
+  AuthHotelsIndexRoute: typeof AuthHotelsIndexRoute
+  AuthToursIndexRoute: typeof AuthToursIndexRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthCountriesCountryIdRoute: AuthCountriesCountryIdRoute,
+  AuthCountriesNewRoute: AuthCountriesNewRoute,
+  AuthHotelsHotelIdRoute: AuthHotelsHotelIdRoute,
+  AuthHotelsNewRoute: AuthHotelsNewRoute,
+  AuthToursTourIdRoute: AuthToursTourIdRoute,
+  AuthToursNewRoute: AuthToursNewRoute,
+  AuthCountriesIndexRoute: AuthCountriesIndexRoute,
+  AuthHotelsIndexRoute: AuthHotelsIndexRoute,
+  AuthToursIndexRoute: AuthToursIndexRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
